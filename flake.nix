@@ -22,10 +22,9 @@
     # git+https, NOT github: — the github: scheme does not carry submodules
     # (NixOS/nix#14982) and nimbus' nix/default.nix asserts on `self.submodules`.
     # Needs Nix >= 2.27 for the flake-level `self = { submodules = true; }`.
-    # A master rev: no tag after v0.4.4 yet. It moves the proxy to verified_proxy/
-    # (#5132), adds checkpoint storage to startVerifProxy (#5103) and needs Nim
-    # 2.2.14 (#5111). #4828 moved sync to the host: see nvp_eth_sync.
-    nimbus-eth1.url = "git+https://github.com/status-im/nimbus-eth1?submodules=1&rev=ea0c7e600b6745ca1a82c3da3e7f8071a97a26cb";
+    # Tagged v0.4.5: verified_proxy/ (#5132), checkpoint storage in
+    # startVerifProxy (#5103), Nim 2.2.14 (#5111), and host-driven sync (#4828).
+    nimbus-eth1.url = "git+https://github.com/status-im/nimbus-eth1?submodules=1&ref=refs/tags/v0.4.5";
   };
 
   outputs = inputs@{ self, logos-module-builder, logos-nix, nimbus-eth1, ... }:

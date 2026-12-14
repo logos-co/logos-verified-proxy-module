@@ -10587,18 +10587,18 @@
         "nixpkgs": "nixpkgs_148"
       },
       "locked": {
-        "lastModified": 1795696375,
+        "lastModified": 1796098671,
         "lfs": false,
-        "narHash": "sha256-vGB+/ursqB8pZRAVTALYFRokJ+6FbiwrsMdizWzcI5I=",
-        "ref": "refs/heads/master",
-        "rev": "ea0c7e600b6745ca1a82c3da3e7f8071a97a26cb",
-        "revCount": 5997,
+        "narHash": "sha256-WPxNNByD9bu4YWAwd3DKcWwE8bXR6RhXpPWr6W2NiZE=",
+        "ref": "refs/tags/v0.4.5",
+        "rev": "13599af3830d84403060453afdb33baa4fed1c73",
+        "revCount": 6005,
         "submodules": true,
         "type": "git",
         "url": "https://github.com/status-im/nimbus-eth1"
       },
       "original": {
-        "rev": "ea0c7e600b6745ca1a82c3da3e7f8071a97a26cb",
+        "ref": "refs/tags/v0.4.5",
         "submodules": true,
         "type": "git",
         "url": "https://github.com/status-im/nimbus-eth1"
