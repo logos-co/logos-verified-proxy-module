@@ -43,14 +43,14 @@
         "lastModified": 1762688095,
         "narHash": "sha256-pTcm2y+HDOuTol8DyoJMOMHsUA6QrgwGdfcOu1NX4PU=",
         "owner": "nim-lang",
-        "repo": "csources_v3",
-        "rev": "eeab3ac46e93f10efda8e58c4db02b9438319d71",
+        "repo": "csources_v4",
+        "rev": "a7a446aa4e2d73cf120c6735b7c1a903cfddb56a",
         "type": "github"
       },
       "original": {
         "owner": "nim-lang",
-        "repo": "csources_v3",
-        "rev": "eeab3ac46e93f10efda8e58c4db02b9438319d71",
+        "repo": "csources_v4",
+        "rev": "a7a446aa4e2d73cf120c6735b7c1a903cfddb56a",
         "type": "github"
       }
     },
@@ -10583,22 +10583,24 @@
     },
     "nimbus-eth1": {
       "inputs": {
-        "nimbusBuildSystem": "nimbusBuildSystem",
+        "nimbusBuildSystem": [
+          "nimbusBuildSystem"
+        ],
         "nixpkgs": "nixpkgs_148"
       },
       "locked": {
-        "lastModified": 1796098671,
+        "lastModified": 1798408713,
         "lfs": false,
-        "narHash": "sha256-WPxNNByD9bu4YWAwd3DKcWwE8bXR6RhXpPWr6W2NiZE=",
-        "ref": "refs/tags/v0.4.5",
-        "rev": "13599af3830d84403060453afdb33baa4fed1c73",
-        "revCount": 6005,
+        "narHash": "sha256-7rol7zJF3GxYkwlD3TP4fGVtkrJucFcrlqtPD8RossU=",
+        "ref": "refs/tags/v26.12.0",
+        "rev": "0d092078d3b1dcfd06fdc31ab0c4bee9e6b843ea",
+        "revCount": 6142,
         "submodules": true,
         "type": "git",
         "url": "https://github.com/status-im/nimbus-eth1"
       },
       "original": {
-        "ref": "refs/tags/v0.4.5",
+        "ref": "refs/tags/v26.12.0",
         "submodules": true,
         "type": "git",
         "url": "https://github.com/status-im/nimbus-eth1"
@@ -10609,24 +10611,44 @@
         "checksums": "checksums",
         "csources": "csources",
         "nimble": "nimble",
+        "nimony": "nimony",
         "nixpkgs": [
           "nimbus-eth1",
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1793211535,
-        "narHash": "sha256-7BeB7cCv9/OvODCZeeLGmc4XRpywf3DGd0K7rmJJq1c=",
+        "lastModified": 1797263774,
+        "narHash": "sha256-iZqUjDX4AukiIyTYHzyQ8B1aI0QciDveyNk9zBApSik=",
         "ref": "refs/heads/master",
-        "rev": "b6309db099a92da7b513e293b13fae28cb53a204",
-        "revCount": 261,
+        "rev": "76d26790c5ddd1da2ea543194c5b7c1fd02b868b",
+        "revCount": 262,
         "submodules": true,
         "type": "git",
         "url": "https://github.com/status-im/nimbus-build-system"
       },
       "original": {
+        "rev": "76d26790c5ddd1da2ea543194c5b7c1fd02b868b",
+        "submodules": true,
         "type": "git",
         "url": "https://github.com/status-im/nimbus-build-system"
+      }
+    },
+    "nimony": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795248363,
+        "narHash": "sha256-pyleQneQ0JiwUbaem1SBwMpAZYParppKI3Uwit6kR7s=",
+        "owner": "nim-lang",
+        "repo": "nimony",
+        "rev": "95afaa04c950bca65dd34054e39aba68956b14ff",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nim-lang",
+        "repo": "nimony",
+        "rev": "95afaa04c950bca65dd34054e39aba68956b14ff",
+        "type": "github"
       }
     },
     "nix-bundle-appimage": {
@@ -16762,7 +16784,8 @@
         "beacon_api_module": "beacon_api_module",
         "logos-module-builder": "logos-module-builder",
         "logos-nix": "logos-nix_147",
-        "nimbus-eth1": "nimbus-eth1"
+        "nimbus-eth1": "nimbus-eth1",
+        "nimbusBuildSystem": "nimbusBuildSystem"
       }
     },
     "rust-overlay": {
