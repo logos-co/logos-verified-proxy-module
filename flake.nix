@@ -19,12 +19,23 @@
       inputs.logos-module-builder.follows = "logos-module-builder";
     };
 
+    # nimbus-eth1 v26.12.0 moved its vendor/nimbus-build-system submodule to
+    # 76d26790 (Nim 2.4.4) without updating its own flake.lock (left at 2.2.14);
+    # pin nimbusBuildSystem to that exact submodule commit so nimFor's check holds.
+    nimbusBuildSystem = {
+      url = "git+https://github.com/status-im/nimbus-build-system?submodules=1&rev=76d26790c5ddd1da2ea543194c5b7c1fd02b868b";
+      inputs.nixpkgs.follows = "nimbus-eth1/nixpkgs";
+    };
+
     # git+https, NOT github: — the github: scheme does not carry submodules
     # (NixOS/nix#14982) and nimbus' nix/default.nix asserts on `self.submodules`.
     # Needs Nix >= 2.27 for the flake-level `self = { submodules = true; }`.
-    # Tagged v0.4.5: verified_proxy/ (#5132), checkpoint storage in
-    # startVerifProxy (#5103), Nim 2.2.14 (#5111), and host-driven sync (#4828).
-    nimbus-eth1.url = "git+https://github.com/status-im/nimbus-eth1?submodules=1&ref=refs/tags/v0.4.5";
+    # Tagged v26.12.0: verified_proxy/ (#5132), checkpoint storage in
+    # startVerifProxy (#5103), Nim 2.4.4, and host-driven sync (#4828).
+    nimbus-eth1 = {
+      url = "git+https://github.com/status-im/nimbus-eth1?submodules=1&ref=refs/tags/v26.12.0";
+      inputs.nimbusBuildSystem.follows = "nimbusBuildSystem";
+    };
   };
 
   outputs = inputs@{ self, logos-module-builder, logos-nix, nimbus-eth1, ... }:
@@ -71,11 +82,15 @@
                 inherit version;
                 src = pkgs.fetchurl {
                   url = "https://nim-lang.org/download/nim-${version}.tar.xz";
-                  hash = "sha256-iSc/g/I3lGX0lMgnHv46Y82eeJITCLhHP0/+1TjbtTY=";
+                  hash = "sha256-y8pqHkQMK3a9eboN5JMMcJVDFgn5FsmYNaluudZ0GPA=";
                 };
                 # nixpkgs' openssl.patch (link libssl, not dlopen) no longer applies
-                # to 2.2.14, and nothing here imports std/openssl or sets -d:ssl.
-                patches = lib.filter (p: baseNameOf (toString p) != "openssl.patch") old.patches;
+                # since 2.2.14 and extra-mangling-2.patch (rot13 store paths in
+                # debug info) no longer applies to 2.4.4's compiler/modulepaths.nim;
+                # nothing here imports std/openssl or builds with debug info.
+                patches = lib.filter
+                  (p: !lib.elem (baseNameOf (toString p)) [ "openssl.patch" "extra-mangling-2.patch" ])
+                  old.patches;
               });
             };
 

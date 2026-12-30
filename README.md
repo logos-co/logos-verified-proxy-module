@@ -413,8 +413,10 @@ nix run github:logos-co/logos-doctest -- run doctests/verified-proxy-runtime.tes
 
 ## Which Nim builds the library
 
-Nim 2.2.14 — the compiler nimbus-eth1 builds itself with, from its own
-`nimbusBuildSystem` flake input. Evaluation fails if that input's Nim differs
+Nim 2.4.4 — the compiler nimbus-eth1's `vendor/nimbus-build-system` submodule
+pins, from its `nimbusBuildSystem` flake input (overridden to that submodule's
+commit when upstream's own `flake.lock` lags it, as in `v26.12.0`). Evaluation
+fails if that input's Nim differs
 from the pinned rev's `vendor/nimbus-build-system` submodule, which nimbus'
 Makefile uses: the lock sat at 2.2.10 for a month after the submodule moved in
 [nimbus-eth1#4761][nimbus-4761] (it caught up in #4954), and taking the
